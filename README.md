@@ -1,4 +1,4 @@
-# Learnloop
+# LearnLoopAI
 
 ## Run locally
 
