@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8f5" />
+  <title>Learnloop — Your learning, in motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="show-login">
+  <section class="login-screen" id="loginScreen">
+    <div class="login-sidebar">
+      <a class="brand login-brand" href="#home" aria-label="Learnloop home"><span class="brand-mark">l<span>o</span></span><span>learnloop</span></a>
+      <div class="login-message"><span class="login-kicker"><i></i> A SPACE TO GROW</span><h1>Every learner has<br />their own <em>way forward.</em></h1><p>Find your next step, build confidence, and learn at a pace that feels right for you.</p><div class="login-illustration" aria-hidden="true"><span class="login-orbit orbit-a"></span><span class="login-orbit orbit-b"></span><span class="login-sun">✳</span><span class="login-note note-a">small steps</span><span class="login-note note-b">big ideas</span></div></div>
+      <div class="login-footer">Made for the way <b>you</b> learn.</div>
+    </div>
+    <div class="login-main"><form class="login-card" id="loginForm" novalidate>
+      <div class="login-kicker" id="authKicker">STUDENT LOGIN</div><h2 id="authTitle">Welcome back</h2><p class="login-intro" id="authIntro">Sign in to continue your personalized learning path.</p>
+      <div class="auth-tabs"><button type="button" id="signInTab" class="auth-tab active">Sign in</button><button type="button" id="createAccountTab" class="auth-tab">Create account</button></div>
+      <label class="field-label" for="studentEmail">Student email</label><input id="studentEmail" name="email" type="email" placeholder="you@example.com" autocomplete="username" required maxlength="254" />
+      <label class="field-label" for="studentPassword">Password</label><input id="studentPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="8" maxlength="128" />
+      <div id="registerFields" hidden>
+        <label class="field-label" for="studentName">Your name</label><input id="studentName" name="name" type="text" placeholder="e.g. Alex Morgan" autocomplete="name" maxlength="50" />
+        <label class="field-label" for="studentGrade">Your grade</label><select id="studentGrade" name="grade"><option value="" disabled selected>Select your grade</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select>
+        <fieldset class="subject-picker"><legend>Choose your subjects <span>Select all that apply</span></legend><div class="subject-options">
+          <label class="subject-choice"><input type="checkbox" name="subjects" value="Mathematics" checked /><span class="subject-symbol math-symbol">∑</span><span><b>Mathematics</b><small>Numbers &amp; problem solving</small></span><i>✓</i></label>
+          <label class="subject-choice"><input type="checkbox" name="subjects" value="Physics" /><span class="subject-symbol physics-symbol">◉</span><span><b>Physics</b><small>Motion &amp; energy</small></span><i>✓</i></label>
+          <label class="subject-choice"><input type="checkbox" name="subjects" value="Chemistry" /><span class="subject-symbol chemistry-symbol">⚗</span><span><b>Chemistry</b><small>Matter &amp; reactions</small></span><i>✓</i></label>
+          <label class="subject-choice"><input type="checkbox" name="subjects" value="Biology" /><span class="subject-symbol biology-symbol">❋</span><span><b>Biology</b><small>Life &amp; living systems</small></span><i>✓</i></label>
+          <label class="subject-choice"><input type="checkbox" name="subjects" value="English" /><span class="subject-symbol english-symbol">Aa</span><span><b>English</b><small>Reading &amp; writing</small></span><i>✓</i></label>
+          <label class="subject-choice"><input type="checkbox" name="subjects" value="History" /><span class="subject-symbol history-symbol">◷</span><span><b>History</b><small>People &amp; the past</small></span><i>✓</i></label>
+        </div><small class="subject-error" id="subjectError" aria-live="polite"></small></fieldset>
+      </div>
+      <p class="auth-error" id="authError" role="alert"></p><button class="button button-dark login-submit" id="authSubmit" type="submit">Sign in <span>→</span></button>
+      <p class="demo-note" id="authFootnote">New to Learnloop? Create a student account to get started. Accounts and progress are stored by the local backend.</p>
+    </form></div>
+  </section>
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="Learnloop home"><span class="brand-mark">l<span>o</span></span><span>learnloop</span></a>
+    <div class="workspace-label">YOUR SPACE</div>
+    <nav class="nav-list" aria-label="Main navigation">
+      <a class="nav-item active" href="#home"><span class="nav-icon">◫</span>Overview</a>
+      <a class="nav-item" href="#path"><span class="nav-icon">⌁</span>My learning path</a>
+      <a class="nav-item" href="#insights"><span class="nav-icon">◉</span>Insights</a>
+    </nav>
+    <div class="side-bottom">
+      <div class="coach-card"><div class="coach-spark">✳</div><div class="coach-title">Your AI coach</div><p>Learning is a journey.<br />Let’s make it yours.</p><button id="coachBtn">Start a check-in <span>↗</span></button></div>
+      <button class="profile"><span class="avatar">A</span><span><b>Alex Morgan</b><small>Grade 10 · Learner</small></span><span class="dots">···</span></button>
+    </div>
+  </aside>
+
+  <main class="main" id="home">
+    <header class="topbar"><div class="breadcrumb">My workspace <span>/</span> <b>Overview</b></div><div class="top-actions"><span id="backendStatus" class="backend-status" role="status">Connecting…</span><span id="llmStatus" class="llm-status" role="status">AI: checking</span><span class="streak"><span>✦</span> 4 day streak</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><span class="avatar small">A</span></div></header>
+    <div class="content">
+      <section class="greeting-row"><div><div class="eyebrow"><span class="live-dot"></span> TUESDAY, OCTOBER 28</div><h1>Good morning, Alex <span class="wave">✳</span></h1><p class="subheading">A little progress today adds up to big things.</p></div><button class="button button-dark" id="startLearning">Continue learning <span>→</span></button></section>
+
+      <section class="subjects-strip"><div><span class="section-label">YOUR SUBJECTS</span><div class="subject-chips" id="subjectChips"></div></div><button class="text-button" id="editSubjects">Switch student <span>→</span></button></section>
+
+      <section class="hero-card">
+        <div class="hero-copy"><div class="hero-kicker"><span>✦</span> YOUR NEXT STEP</div><h2>Build your confidence<br />with <em>quadratic equations</em></h2><p>You're getting the hang of factoring. Let's work on spotting the right strategy next.</p><button class="button button-light" id="heroPractice">Pick up where I left off <span>→</span></button><div class="hero-progress"><span>YOUR LEARNING PATH</span><div class="progress-line"><i style="width:62%"></i></div><b>62%</b></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"><span>x²</span></div><div class="float-card float-a">a + b <span>✓</span></div><div class="float-card float-b">x = <b>−b</b> ± √<i>b² − 4ac</i><small>──────────────</small><b>2a</b></div><div class="sparkle s1">✳</div><div class="sparkle s2">✦</div><div class="sparkle s3">·</div><div class="sparkle s4">✧</div></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Learning summary"><article class="stat-card"><div class="stat-top"><span>Learning time</span><span class="stat-icon peach">◷</span></div><div class="stat-value">2.4 <small>hrs</small></div><div class="stat-foot"><span class="trend">↗ 18%</span> vs. last week</div><div class="mini-bars"><i style="height:32%"></i><i style="height:52%"></i><i style="height:39%"></i><i style="height:72%"></i><i style="height:54%"></i><i style="height:90%"></i><i style="height:64%"></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Concepts mastered</span><span class="stat-icon lilac">✳</span></div><div class="stat-value">12 <small>/ 18</small></div><div class="stat-foot">You're <b>making great progress</b></div><div class="mastery-dots"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Practice streak</span><span class="stat-icon mint">♨</span></div><div class="stat-value">4 <small>days</small></div><div class="stat-foot">Personal best: <b>9 days</b></div><div class="week-row"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><div class="week-dots"><i class="done">✓</i><i class="done">✓</i><i class="done">✓</i><i class="today">•</i><i></i><i></i><i></i></div></div></article></section>
+
+      <section class="lower-grid" id="path"><article class="panel path-panel"><div class="panel-heading"><div><div class="section-label">MADE FOR YOU</div><h3>Your learning path</h3></div><button class="text-button" id="viewPath">View all <span>→</span></button></div><div class="path-list" id="pathList"></div></article>
+        <article class="panel insight-panel" id="insights"><div class="panel-heading"><div><div class="section-label">A CLOSER LOOK</div><h3>Your understanding</h3></div><button class="more-button" aria-label="More insights">···</button></div><div class="understanding"><div class="donut"><div><b id="overallScore">68</b><span>OVERALL<br />MASTERY</span></div></div><div class="legend"><div><i class="legend-dot mastered"></i><span>Feeling confident</span><b id="confidentCount">4</b></div><div><i class="legend-dot building"></i><span>Getting there</span><b id="buildingCount">2</b></div><div><i class="legend-dot revisit"></i><span>Let's revisit</span><b id="revisitCount">1</b></div></div></div><div class="insight-note"><span>✦</span><p><b>You're nearly there!</b> One more practice round on <span>factoring trinomials</span> could really help it click.</p></div></article></section>
+      <footer>Made for the way <span>you</span> learn. <span class="footer-mark">✳</span></footer>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close-modal" id="closeModal" aria-label="Close">×</button><div class="modal-kicker" id="modalKicker">QUICK CHECK-IN</div><div class="modal-progress"><i id="modalProgress"></i></div><div id="modalBody"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
